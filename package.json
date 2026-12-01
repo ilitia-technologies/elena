@@ -10,7 +10,7 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "vite build && npm run build:server",
-    "build:server": "esbuild server/index.ts server/telemetry.ts --bundle --platform=node --format=esm --target=node24 --outdir=dist-server --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --external:express --external:vite --external:@azure/* --external:@opentelemetry/*"
+    "build:server": "esbuild server/index.ts server/telemetry.ts --bundle --platform=node --format=esm --target=node24 --outdir=dist-server --inject:./require-shim.js --external:vite --external:express --external:redis --external:@azure/* --external:@opentelemetry/*"
   },
   "engines": {
     "node": ">=24"
@@ -39,6 +39,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "esbuild": "0.28.2",
+    "express": "5.3.0",
     "markdown-it": "14.3.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
